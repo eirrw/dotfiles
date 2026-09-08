@@ -11,6 +11,7 @@
     dest: "{{ sway_config.path }}/{{ item | trim('/')}}"
     items:
       - config
+      - config.d/
       - "{{ ansible_hostname }}/"
 
 - name: install base groups
