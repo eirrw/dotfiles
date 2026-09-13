@@ -5,6 +5,5 @@ set -euo pipefail
 rofi \
     -show drun \
     -config "launcher.rasi" \
-    -dpi 1 \
     -run-command "fish -c '{cmd}'" \
     -run-list-command "functions"
