@@ -1,13 +1,14 @@
-- name: create profile directory
+- name: setup environment.d
   become: yes
   ansible.builtin.file:
     state: directory
-    path: "/etc/profile.d"
-  register: profiled
+    path: "{{ environment_path }}"
 
-- name: setup profile files
+- name: setup environment files
+  become: yes
   import_tasks: "{{ playbook_dir }}/shared/copy.yml"
   vars:
-    dest: "{{ profiled.path }}/environment.sh"
-    src: "{{ files_path }}/environment.sh"
-  become: yes
+    dest: "{{ environment_path }}/{{ item | basename }}"
+    src: "{{ item }}"
+    items: "{{ query('fileglob', 'environment.d/*') }}"
+
