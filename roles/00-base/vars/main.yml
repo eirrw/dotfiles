@@ -1,1 +1,1 @@
-environment_path: "/etc/environment.d"
+environment_path: "{{ config_dir }}/environment.d"

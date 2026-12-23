@@ -1,24 +1,16 @@
 - name: backup old profile
   become: true
-  ansible.builtin.copy:
-    src: /etc/profile.d/environment.sh
-    dest: /etc/profile.d/environment.sh.bak
-    remote_src: true
-
-- name: remove old profile
-  become: true
-  ansible.builtin.file:
-    state: absent
-    path: /etc/profile.d/environment.sh
+  import_tasks: "{{ playbook_dir }}/shared/copy.yml"
+  vars:
+    src: "{{ files_path }}/environment.sh"
+    dest: /etc/profile.d/environment.sh
 
 - name: setup environment.d
-  become: true
   ansible.builtin.file:
     state: directory
     path: "{{ environment_path }}"
 
 - name: setup environment files
-  become: true
   import_tasks: "{{ playbook_dir }}/shared/copy.yml"
   vars:
     dest: "{{ environment_path }}/{{ item | basename }}"
